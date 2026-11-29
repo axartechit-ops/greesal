@@ -362,18 +362,6 @@ export default function SaladIndiaHome() {
           cityName="Surat"
           tableVideoUrl={siteSettings.tableVideoUrl}
           tableVideoPoster={siteSettings.tableVideoPoster}
-          howToOrderBadge={siteSettings.howToOrderBadge}
-          howToOrderHeading={siteSettings.howToOrderHeading}
-          howToOrderCardNumber={siteSettings.howToOrderCardNumber}
-          howToOrderCardTitle={siteSettings.howToOrderCardTitle}
-          howToOrderCardDesc={siteSettings.howToOrderCardDesc}
-          howToOrderVideoUrl={siteSettings.howToOrderVideoUrl}
-          howToOrderVideoPoster={siteSettings.howToOrderVideoPoster}
-          howToOrderHighlight1={siteSettings.howToOrderHighlight1}
-          howToOrderHighlight2={siteSettings.howToOrderHighlight2}
-          howToOrderHighlight3={siteSettings.howToOrderHighlight3}
-          howToOrderBtnText={siteSettings.howToOrderBtnText}
-          howToOrderBtnLink={siteSettings.howToOrderBtnLink}
         />
 
         {/* 3. Hero Section ("Farm-Fresh Organic Salad Bowls" & Story) */}

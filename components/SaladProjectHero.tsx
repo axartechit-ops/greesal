@@ -2,7 +2,7 @@
 
 import React, { useRef, useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Leaf, ArrowRight, Sparkles, ShieldCheck, Clock, Play, Pause } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 interface SaladProjectHeroProps {
   onExploreMenu?: () => void;
@@ -44,31 +44,13 @@ export const SaladProjectHero: React.FC<SaladProjectHeroProps> = ({
   howToOrderBtnLink = '/salads',
 }) => {
   const secondVideoRef = useRef<HTMLVideoElement>(null);
-  const howToOrderVideoRef = useRef<HTMLVideoElement>(null);
-  const [isHowToOrderPlaying, setIsHowToOrderPlaying] = useState(true);
 
   useEffect(() => {
     if (secondVideoRef.current) {
       secondVideoRef.current.muted = true;
       secondVideoRef.current.volume = 0;
     }
-    if (howToOrderVideoRef.current) {
-      howToOrderVideoRef.current.muted = true;
-      howToOrderVideoRef.current.volume = 0;
-    }
   }, []);
-
-  const toggleHowToOrderPlay = () => {
-    if (howToOrderVideoRef.current) {
-      if (howToOrderVideoRef.current.paused) {
-        howToOrderVideoRef.current.play();
-        setIsHowToOrderPlaying(true);
-      } else {
-        howToOrderVideoRef.current.pause();
-        setIsHowToOrderPlaying(false);
-      }
-    }
-  };
 
     const isGifOrImage = (url?: string) => {
     if (!url) return false;
@@ -242,163 +224,6 @@ export const SaladProjectHero: React.FC<SaladProjectHeroProps> = ({
 
           
         </div>
-      </section>
-
-      {/* =========================================================================
-          SECTION 3: HOW TO ORDER - EDITORIAL VIDEO SHOWCASE (SINGLE FEATURED OPTION)
-          ========================================================================= */}
-      <section className="w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-16 max-w-7xl mx-auto">
-        
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-12">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#123B2B] text-[#E5F97A] text-[11px] font-bold uppercase tracking-wider mb-2">
-              <Leaf className="w-3 h-3 text-[#E5F97A]" />
-              <span>{howToOrderBadge}</span>
-            </div>
-            <h3 className="font-montserrat font-black text-2xl sm:text-3xl md:text-4xl text-[#123B2B] tracking-tight">
-              {howToOrderHeading}
-            </h3>
-          </div>
-
-          <Link
-            href={howToOrderBtnLink || '/salads'}
-            onClick={handleOrderClick}
-            className="inline-flex items-center gap-2 font-montserrat font-bold text-xs uppercase tracking-wider text-[#123B2B] border-b-2 border-[#123B2B] pb-1 hover:text-[#25A87D] hover:border-[#25A87D] transition-colors self-start md:self-auto cursor-pointer"
-          >
-            <span>{howToOrderBtnText || 'Explore Full Menu'}</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
-
-        {/* ONLY ONE OPTION: The Editorial How-To-Order Video Showcase Card */}
-        <div className="max-w-5xl mx-auto bg-white rounded-3xl overflow-hidden border border-[#E4DEC9] shadow-sm hover:shadow-xl transition-all duration-300 grid grid-cols-1 lg:grid-cols-12">
-          
-          {/* Left: High-Energy Video or GIF Player */}
-          <div className="lg:col-span-6 relative aspect-video lg:aspect-auto w-full min-h-[300px] sm:min-h-[420px] bg-black overflow-hidden flex items-center justify-center group">
-            {isGifOrImage(howToOrderVideoUrl) ? (
-              <img
-                src={howToOrderVideoUrl}
-                alt={howToOrderCardTitle || 'How to order fresh salad'}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-              />
-            ) : (
-              <video
-                ref={howToOrderVideoRef}
-                autoPlay
-                muted
-                loop
-                playsInline
-                poster={howToOrderVideoPoster}
-                src={howToOrderVideoUrl}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                key={howToOrderVideoUrl}
-              >
-                <source src={howToOrderVideoUrl} type="video/mp4" />
-              </video>
-            )}
-
-            {/* Step/Number Badge */}
-            <div className="absolute top-4 left-4 z-20 flex items-center gap-2">
-              <span className="w-9 h-9 rounded-full bg-[#123B2B] text-white flex items-center justify-center font-montserrat font-extrabold text-xs shadow-md">
-                {howToOrderCardNumber || '01'}
-              </span>
-              <span className="bg-[#123B2B]/90 backdrop-blur-md text-[#E5F97A] text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full shadow-md border border-[#E5F97A]/20">
-                HOW TO ORDER
-              </span>
-            </div>
-
-            {/* Controls (Play/Pause & Sound Toggle) - Only for Video */}
-            {!isGifOrImage(howToOrderVideoUrl) ? (
-              <div className="absolute bottom-4 right-4 z-20 flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={toggleHowToOrderPlay}
-                  aria-label="Play or pause video"
-                  className="w-9 h-9 rounded-full bg-white/85 hover:bg-white text-[#123B2B] backdrop-blur-md flex items-center justify-center transition-all hover:scale-110 shadow-lg cursor-pointer"
-                >
-                  {isHowToOrderPlaying ? (
-                    <Pause className="w-4 h-4" />
-                  ) : (
-                    <Play className="w-4 h-4 ml-0.5" />
-                  )}
-                </button>
-
-                
-              </div>
-            ) : (
-              <div className="absolute bottom-4 right-4 z-20">
-                <span className="bg-[#123B2B]/85 backdrop-blur-md text-[#E5F97A] text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow-md border border-[#E5F97A]/20">
-                  GIF ANIMATION
-                </span>
-              </div>
-            )}
-          </div>
-
-          {/* Right: Order Steps & Details (Matches current details aesthetic) */}
-          <div className="lg:col-span-6 p-6 sm:p-8 md:p-10 flex flex-col justify-between">
-            <div className="space-y-4">
-              <div>
-                <span className="text-[11px] font-black uppercase tracking-wider text-[#25A87D] inline-block mb-1">
-                  ORDER IN 3 SIMPLE STEPS
-                </span>
-                <h4 className="font-montserrat font-extrabold text-xl sm:text-2xl text-[#123B2B] tracking-tight">
-                  {howToOrderCardTitle}
-                </h4>
-              </div>
-
-              {/* Steps / Description */}
-              <div className="text-xs sm:text-sm text-gray-700 leading-relaxed space-y-2 whitespace-pre-line font-medium bg-[#fcfbf7] p-4 rounded-2xl border border-gray-100">
-                {howToOrderCardDesc}
-              </div>
-
-              {/* 3 Value Pillars (Matches current cards details) */}
-              <div className="space-y-2.5 pt-2">
-                {howToOrderHighlight1 && (
-                  <div className="flex items-center gap-2.5 text-xs font-bold text-[#123B2B]">
-                    <div className="w-6 h-6 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
-                      <Clock className="w-3.5 h-3.5" />
-                    </div>
-                    <span>{howToOrderHighlight1}</span>
-                  </div>
-                )}
-
-                {howToOrderHighlight2 && (
-                  <div className="flex items-center gap-2.5 text-xs font-bold text-[#123B2B]">
-                    <div className="w-6 h-6 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
-                      <ShieldCheck className="w-3.5 h-3.5" />
-                    </div>
-                    <span>{howToOrderHighlight2}</span>
-                  </div>
-                )}
-
-                {howToOrderHighlight3 && (
-                  <div className="flex items-center gap-2.5 text-xs font-bold text-[#123B2B]">
-                    <div className="w-6 h-6 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
-                      <Sparkles className="w-3.5 h-3.5" />
-                    </div>
-                    <span>{howToOrderHighlight3}</span>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* Bottom Actions */}
-            <div className="mt-6 pt-5 border-t border-gray-100 flex flex-col sm:flex-row items-center gap-3">
-              <Link
-                href={howToOrderBtnLink || '/salads'}
-                onClick={handleOrderClick}
-                className="w-full sm:w-auto flex-1 bg-[#123B2B] hover:bg-[#1a4f3b] text-[#E5F97A] font-montserrat font-extrabold text-xs uppercase tracking-wider py-3.5 px-6 rounded-2xl text-center shadow-md transition-all hover:shadow-lg hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span>{howToOrderBtnText || 'Order Fresh Salad Now'}</span>
-                <ArrowRight className="w-4 h-4 text-[#E5F97A]" />
-              </Link>
-            </div>
-
-          </div>
-
-        </div>
-
       </section>
 
     </div>
